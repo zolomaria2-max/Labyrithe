@@ -30,3 +30,14 @@ def existe_chemin(M, i, j):
         taille_avant = len(S)
         for v in list(S):              # list(S) : on ne modifie pas S pendant qu'on le parcourt
             S |= suc[v]                # S ← S ∪ succ(S)
+    return j in S
+
+
+
+#B1
+
+def sortie_labyrinthe(labyrinthe):
+    entree=labyrinthe[0][0]
+    nb_colonne
+    
+    
