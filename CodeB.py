@@ -1,3 +1,51 @@
+
+def succ(M):
+    """Q1 — Liste des ensembles de successeurs de chaque sommet
+    d'un graphe ORIENTÉ (Définition 2.2.9).
+
+    Renvoie une liste de n ensembles : succ(M)[i] est l'ensemble des
+    sommets j tels que l'arc i -> j existe.
+
+    >>> D = [[0, 1, 0],
+    ...      [0, 0, 1],
+    ...      [1, 0, 0]]
+    >>> succ(D)
+    [{1}, {2}, {0}]
+    """
+    Liste= [set() for elt in M]
+    for i in range (len(M)): 
+        for j in range(len(M[i])):
+            if M[i][j]==1:
+                Liste[i].add(j)
+    return Liste            
+    raise NotImplementedError()
+
+
+D = [[0, 1, 0],[0, 0, 1],[1, 0, 0]]
+print(succ(D))
+
+def pred(M):
+    """Q1 — Liste des ensembles de prédécesseurs de chaque sommet
+    d'un graphe ORIENTÉ (Définition 2.2.9).
+
+    >>> D = [[0, 1, 0],
+    ...      [0, 0, 1],
+    ...      [1, 0, 0]]
+    >>> pred(D)
+    [{2}, {0}, {1}]
+    """
+    Liste= [set() for elt in M]
+    for i in range (len(M)):
+        for j in range(len(M[i])):
+            if M[i][j]==1:
+                Liste[j].add(i)
+    return Liste
+
+
+
+
+
+
 def existe_chemin(M, i, j):
     """Q2 — True si le graphe ORIENTÉ M admet un chemin de i à j.
 
@@ -32,12 +80,25 @@ def existe_chemin(M, i, j):
             S |= suc[v]                # S ← S ∪ succ(S)
     return j in S
 
+def cree_matrice_adjacence(n, aretes):
+    """Matrice d'adjacence du graphe simple d'ordre n de liste d'aretes donnee.
 
+    >>> cree_matrice_adjacence(3, [(0, 1), (1, 2)])
+    [[0, 1, 0], [1, 0, 1], [0, 1, 0]]
+    >>> cree_matrice_adjacence(2, [])
+    [[0, 0], [0, 0]]
+    """
+    # --- Question 1 : a completer ---
+    M = [[0] * n for _ in range(n)]
+    for a,b in aretes:
+        M[a][b]=1
+        M[b][a]=1        
+    return M
 
 #B1
 
 def sortie_labyrinthe(labyrinthe):
-    entree=labyrinthe[0][0]
-    nb_colonne
+    
+    
     
     
